@@ -290,7 +290,7 @@
 
         // Game
         function startGame() {
-            score = 0; timeLeft = 60; selectedSquares = []; powerUps = { hints: 5, skips: 5, timePlus: 5 };
+            score = 0; timeLeft = 45; selectedSquares = []; powerUps = { hints: 5, skips: 5, timePlus: 5 };
             prevCoords = { leftX: -1, topY: -1, rightX: -1 }; loopIndex = 0; currentSolutionCoords = []; validSolutions = [];
             isResolvingMatch = false; boardTransitionToken++;
             gameStartTime = Date.now();
@@ -300,7 +300,7 @@
         }
         function generateLevel() {
             clearInterval(timer); boardTransitionToken++; isResolvingMatch = false;
-            selectedSquares = []; hintSquare = null; timeLeft = 60;
+            selectedSquares = []; hintSquare = null; timeLeft = 45;
             grid = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
             getNewPattern(GRID_SIZE, grid, -1, prevCoords, false);
             renderGrid(); renderPatternSquares('pattern', pattern); updateDisplay();
