@@ -56,7 +56,7 @@ body.game-active { align-items: center; }
 
 /* Shared screen wrapper styles */
 .screen-wrapper, .game-screen {
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: center;
     padding: 0;
@@ -65,10 +65,6 @@ body.game-active { align-items: center; }
 .game-screen .screen-header, .game-screen .screen-content {
     width: 100%; max-width: 500px;
 }
-.screen-wrapper.active, .game-screen.active {
-    display: flex;
-}
-
 .screen-header {
     display: flex; align-items: center; padding: 15px 20px; gap: 15px;
     border-bottom: 1px solid #eee; background: #ffffff; position: sticky; top: 0; z-index: 10;
@@ -163,7 +159,7 @@ body.game-active { align-items: center; }
 .home-screen {
     text-align: center;
     color: #333;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
@@ -171,7 +167,6 @@ body.game-active { align-items: center; }
     overflow: hidden;
     background: #ffffff;
 }
-.home-screen.active { display: flex; }
 .home-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 80px; }
 .logo-container { display: flex; align-items: center; gap: 20px; }
 .logo-title { font-size: 42px; }

@@ -165,8 +165,12 @@
         // Unified screen navigation
         function showScreen(name, updateHash = true) {
             const screenMap = { home: 'homeScreen', tutorial: 'tutorialScreen', more: 'moreScreen', stats: 'statsScreen', game: 'gameContainer' };
-            SCREENS.forEach(s => document.getElementById(screenMap[s]).classList.remove('active'));
-            document.getElementById(screenMap[name]).classList.add('active');
+            const targetScreen = document.getElementById(screenMap[name]);
+            SCREENS.forEach(s => {
+                const screen = document.getElementById(screenMap[s]);
+                screen.classList.toggle('active', screen === targetScreen);
+                screen.inert = screen !== targetScreen;
+            });
             document.body.classList.toggle('game-active', name === 'game' || name === 'tutorial');
             
             if (name === 'home') { stopTutorialAnimation(); startDecorativeTimer(); }
