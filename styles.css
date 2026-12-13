@@ -172,7 +172,7 @@ body.game-active { align-items: center; }
     background: #ffffff;
 }
 .home-screen.active { display: flex; }
-.home-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 60px; }
+.home-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 80px; }
 .logo-container { display: flex; align-items: center; gap: 20px; }
 .logo-title { font-size: 42px; }
 .home-screen.active .logo-title { animation: reveal-title 0.8s ease-out both; }
@@ -287,7 +287,7 @@ body.game-active { align-items: center; }
 }
 
 @media (max-width: 768px) {
-    .home-core { gap: 40px; }
+    .home-core { gap: 60px; }
     .decorative-squares { inset: -20px; }
     .grid, .tutorial-grid { max-width: 86.25%; gap: 15px; }
     .logo-container { gap: 12px; }
