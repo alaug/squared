@@ -1,9 +1,10 @@
-const CACHE_NAME = 'squared-cache-v1.18';
+const CACHE_NAME = 'squared-cache-v1.19';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './styles.css',
   './favicon.svg',
+  './apple-touch-icon.png',
   './icon-512.png',
   './manifest.webmanifest'
 ];

@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#f5f5f5">
     <title>Squared</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -394,7 +395,7 @@
             if (dx1 === dx2 && dy1 === dy2 && dx1 === dy1) {
                 showMessage('Perfect! ✓', 'success');
                 score += 4;
-                timeLeft += 10;
+                timeLeft += 5;
                 updateDisplay();
                 replaceMatchedSquares();
             } else shakeSquares();
