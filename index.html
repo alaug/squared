@@ -114,16 +114,16 @@
         <div class="screen-content">
             <div id="gameScreen">
                 <div class="top-section">
-                    <div class="timer-section"><div class="timer">time <span id="timer">60</span>s</div></div>
+                    <div class="timer-section"><div class="timer"><span class="game-stat-label">Time</span><span class="game-stat-value" id="timer">60</span></div></div>
                     <div class="pattern-section"><div class="pattern-container"><div class="pattern" id="pattern"></div></div></div>
-                    <div class="score-section"><div class="score">score <span id="score">0</span></div></div>
+                    <div class="score-section"><div class="score"><span class="game-stat-label">Score</span><span class="game-stat-value" id="score">0</span></div></div>
                 </div>
                 <div class="message" id="message"></div>
                 <div class="grid" id="grid"></div>
                 <div class="game-actions">
-                    <div class="action-item" id="hintsAction" onclick="usePowerUp('hints')"><div class="action-count"><span id="hintsCount">5</span></div><div class="action-label">hints</div></div>
-                    <div class="action-item" id="skipsAction" onclick="usePowerUp('skips')"><div class="action-count"><span id="skipsCount">5</span></div><div class="action-label">skips</div></div>
-                    <div class="action-item" id="timePlusAction" onclick="usePowerUp('timePlus')"><div class="action-count"><span id="timePlusCount">5</span></div><div class="action-label">time +</div></div>
+                    <button type="button" class="action-item" id="timePlusAction" onclick="usePowerUp('timePlus')"><span class="action-label">+Time</span><span class="action-count" id="timePlusCount">5</span></button>
+                    <button type="button" class="action-item" id="skipsAction" onclick="usePowerUp('skips')"><span class="action-label">Skips</span><span class="action-count" id="skipsCount">5</span></button>
+                    <button type="button" class="action-item" id="hintsAction" onclick="usePowerUp('hints')"><span class="action-label">Hints</span><span class="action-count" id="hintsCount">5</span></button>
                 </div>
             </div>
             <div id="gameOverScreen" style="display: none;" class="game-over">
@@ -409,7 +409,7 @@
             ['hints', 'skips', 'timePlus'].forEach(k => {
                 const id = k === 'timePlus' ? 'timePlusCount' : k + 'Count';
                 document.getElementById(id).textContent = powerUps[k];
-                document.getElementById(k === 'timePlus' ? 'timePlusAction' : k + 'Action').classList.toggle('depleted', powerUps[k] === 0);
+                document.getElementById(k === 'timePlus' ? 'timePlusAction' : k + 'Action').disabled = powerUps[k] === 0;
             });
         }
         function usePowerUp(type) {
