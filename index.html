@@ -160,7 +160,7 @@
         let tutorialGrid = [], tutorialPattern = [], tutorialSquares = [], tutorialCurrentSolutionCoords = [];
         let tutorialTimer = null, tutorialAnimationCount = 0;
         let tutorialPrevCoords = { leftX: -1, topY: -1, rightX: -1 }, tutorialLoopIndex = 0;
-        let gameStartTime = null;
+        let gameStartTime = null, isResolvingMatch = false, boardTransitionToken = 0;
 
         // Unified screen navigation
         function showScreen(name, updateHash = true) {
@@ -292,13 +292,15 @@
         function startGame() {
             score = 0; timeLeft = 60; selectedSquares = []; powerUps = { hints: 5, skips: 5, timePlus: 5 };
             prevCoords = { leftX: -1, topY: -1, rightX: -1 }; loopIndex = 0; currentSolutionCoords = []; validSolutions = [];
+            isResolvingMatch = false; boardTransitionToken++;
             gameStartTime = Date.now();
             document.getElementById('gameScreen').style.display = 'block';
             document.getElementById('gameOverScreen').style.display = 'none';
             updateDisplay(); generateLevel();
         }
         function generateLevel() {
-            clearInterval(timer); selectedSquares = []; hintSquare = null; timeLeft = 60;
+            clearInterval(timer); boardTransitionToken++; isResolvingMatch = false;
+            selectedSquares = []; hintSquare = null; timeLeft = 60;
             grid = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
             getNewPattern(GRID_SIZE, grid, -1, prevCoords, false);
             renderGrid(); renderPatternSquares('pattern', pattern); updateDisplay();
@@ -370,6 +372,7 @@
             arr.forEach(c => { const s = document.createElement('div'); s.className = 'pattern-square'; s.style.backgroundColor = c; el.appendChild(s); });
         }
         function selectSquare(i) {
+            if (isResolvingMatch) return;
             selectedSquares = selectedSquares.includes(i) ? selectedSquares.filter(x => x !== i) : selectedSquares.length < 4 ? [...selectedSquares, i] : selectedSquares;
             updateSquareDisplay(); updateDisplay();
             if (selectedSquares.length === 4) checkSolution();
@@ -391,8 +394,47 @@
             if (dx1 === dx2 && dy1 === dy2 && dx1 === dy1) {
                 showMessage('Perfect! ✓', 'success');
                 score += 4;
-                setTimeout(() => { showMessage('', ''); generateLevel(); }, 300);
+                updateDisplay();
+                replaceMatchedSquares();
             } else shakeSquares();
+        }
+        function replaceMatchedSquares() {
+            isResolvingMatch = true;
+            const matchedSquares = selectedSquares.slice();
+            const transitionToken = ++boardTransitionToken;
+            matchedSquares.forEach(i => {
+                const square = document.querySelector(`.square[data-index="${i}"]`);
+                if (square) square.classList.add('exiting');
+            });
+
+            setTimeout(() => {
+                if (transitionToken !== boardTransitionToken) return;
+                matchedSquares.forEach(i => {
+                    const oldColor = grid[i];
+                    const newColors = currentColors.filter(color => color !== oldColor);
+                    grid[i] = newColors.length
+                        ? newColors[Math.floor(Math.random() * newColors.length)]
+                        : currentColors[Math.floor(Math.random() * currentColors.length)];
+                    const square = document.querySelector(`.square[data-index="${i}"]`);
+                    if (square) {
+                        square.style.backgroundColor = grid[i];
+                        square.classList.remove('exiting', 'selected', 'hint', 'wrong');
+                        square.classList.add('entering');
+                    }
+                });
+                selectedSquares = [];
+                hintSquare = null;
+                getNewPattern(GRID_SIZE, grid, -1, prevCoords, false);
+                renderPatternSquares('pattern', pattern);
+                updateSquareDisplay();
+
+                setTimeout(() => {
+                    if (transitionToken !== boardTransitionToken) return;
+                    matchedSquares.forEach(i => document.querySelector(`.square[data-index="${i}"]`)?.classList.remove('entering'));
+                    isResolvingMatch = false;
+                    showMessage('', '');
+                }, 200);
+            }, 200);
         }
         function shakeSquares() {
             selectedSquares.forEach(i => {
@@ -403,6 +445,7 @@
         }
         function gameOver() {
             clearInterval(timer);
+            boardTransitionToken++; isResolvingMatch = false;
             document.getElementById('gameScreen').style.display = 'none';
             document.getElementById('gameOverScreen').style.display = 'block';
             document.getElementById('finalScore').textContent = score;
