@@ -169,7 +169,7 @@ body.game-active { align-items: center; }
     justify-content: flex-start;
     padding-top: 35%;
     overflow: hidden;
-    background: #f5f5f5;
+    background: #ffffff;
 }
 .home-screen.active { display: flex; }
 .home-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 60px; }
@@ -181,16 +181,20 @@ body.game-active { align-items: center; }
     width: 14.4px; height: 14.4px; background: white; border-radius: 2px;
 }
 
-.menu { display: flex; flex-direction: column; gap: 20px;  align-items: center; width: 100%;
-    max-width: 300px;}
+.menu { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 250px; max-width: calc(100vw - 80px); }
 .menu-button {
-    background: white; color: #333; border: none; padding: 15px; font-size: 1.3em; font-weight: 400;
-    border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); display: flex; align-items: center; justify-content: center;  width: 100%;
-    max-width: 220px;
+    position: relative; background: #fff; color: #333; border: 1px solid #e2e5e9;
+    min-height: 60px; padding: 14px 24px; font-size: 1.3em; font-weight: 400;
+    border-radius: 12px; cursor: pointer; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 2px 5px rgba(35, 54, 78, 0.12); display: flex; align-items: center; justify-content: center; width: 100%;
 }
-.menu-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); background: #fafafa; }
-.menu-icon-square { background: #1E9FD8; border-radius: 2px; }
+.menu-button.primary { color: #fff; background: #2579e8; border-color: #2579e8; box-shadow: 0 3px 7px rgba(37, 121, 232, 0.25); }
+.menu-button:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(35, 54, 78, 0.16); }
+.menu-button.primary:hover { background: #1f70dc; box-shadow: 0 5px 12px rgba(37, 121, 232, 0.3); }
+.menu-button:active { transform: translateY(0); }
+.menu-button:focus-visible { outline: 3px solid rgba(37, 121, 232, 0.3); outline-offset: 3px; }
+.menu-icon { position: absolute; left: 23px; width: 22px; height: 22px; color: #3496e8; fill: currentColor; }
+.menu-button.primary .menu-icon { color: #fff; }
 
 /* Tutorial */
 .tutorial-top { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
@@ -267,8 +271,7 @@ body.game-active { align-items: center; }
     .logo-container { gap: 12px; }
     .logo-icon { grid-template-columns: repeat(2, 28px); grid-template-rows: repeat(2, 28px); gap: 2.8px; }
     .logo-square.hollow::after { width: 11.2px; height: 11.2px; }
-    .menu { width: 220px; }
-    .menu-button { padding: 15px 25px; font-size: 1.25em; }
+    .menu-button { font-size: 1.25em; }
     .tutorial-top { flex-direction: column; align-items: flex-start; }
     .tutorial-pattern-block { width: 100%; }
     .tutorial-pack { grid-template-columns: 1fr; }

@@ -433,9 +433,14 @@
         // Initialize UI
         function initUI() {
             // Menu buttons
-            const menuItems = [{ name: 'Play', screen: 'game' }, { name: 'Stats', screen: 'stats' }, { name: 'Tutorial', screen: 'tutorial' }, { name: 'More', screen: 'more' }];
+            const menuItems = [
+                { name: 'Play', screen: 'game', icon: '<path d="M7 3.5a1.5 1.5 0 0 1 2.3-1.3l13 8.5a1.5 1.5 0 0 1 0 2.6l-13 8.5A1.5 1.5 0 0 1 7 20.5Z"/>' },
+                { name: 'Stats', screen: 'stats', icon: '<rect x="2" y="12" width="5" height="10" rx="1.5"/><rect x="9.5" y="7" width="5" height="15" rx="1.5"/><rect x="17" y="2" width="5" height="20" rx="1.5"/>' },
+                { name: 'Tutorial', screen: 'tutorial', icon: '<path d="m12 1 9 3.5L12 8 3 4.5Zm-5.5 6 5.5 2 5.5-2v3L12 12 6.5 10Z"/><path d="M12 15c-3-3-6-4-10-4v11c4 0 7 1 10 3 3-2 6-3 10-3V11c-4 0-7 1-10 4Z" transform="translate(0 -2)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+                { name: 'More', screen: 'more', icon: '<circle cx="4" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="20" cy="12" r="2.5"/>' }
+            ];
             document.getElementById('mainMenu').innerHTML = menuItems.map(m => 
-                `<button class="menu-button" onclick="showScreen('${m.screen}')"><div class="menu-icon"></div>${m.name}</button>`
+                `<button class="menu-button${m.screen === 'game' ? ' primary' : ''}" onclick="showScreen('${m.screen}')"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">${m.icon}</svg><span>${m.name}</span></button>`
             ).join('');
             
             // Tutorial tabs
