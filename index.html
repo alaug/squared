@@ -23,13 +23,22 @@
                 <!--<div class="decorative-pattern bottom-right"></div>-->
             </div>
             <div class="logo-container">
-                <div class="logo-icon">
-                    <div class="logo-square"></div>
-                    <div class="logo-square hollow"></div>
-                    <div class="logo-square hollow"></div>
-                    <div class="logo-square"></div>
-                </div>
-                <p style="font-size: 42px;">Squared</p>
+                <svg class="logo-icon" viewBox="0 0 75.6 75.6" aria-hidden="true">
+                    <defs>
+                        <mask id="logoCutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="75.6" height="75.6">
+                            <rect width="75.6" height="75.6" fill="white"/>
+                            <rect x="50.4" y="10.8" width="14.4" height="14.4" rx="2" fill="black"/>
+                            <rect x="10.8" y="50.4" width="14.4" height="14.4" rx="2" fill="black"/>
+                        </mask>
+                    </defs>
+                    <g fill="#1E9FD8" mask="url(#logoCutouts)">
+                        <rect width="36" height="36" rx="3"/>
+                        <rect x="39.6" width="36" height="36" rx="3"/>
+                        <rect y="39.6" width="36" height="36" rx="3"/>
+                        <rect x="39.6" y="39.6" width="36" height="36" rx="3"/>
+                    </g>
+                </svg>
+                <p class="logo-title">Squared</p>
             </div>
             <div class="menu" id="mainMenu"></div>
         </div>
@@ -83,7 +92,7 @@
             <div id="aboutTab" class="tab-panel" data-tab-panel="about">
                 <p style="margin-bottom: 20px;">created by: <strong>Austin Laugesen</strong></p>
                 <p style="margin-bottom: 20px;">email: <a href="mailto:alaug@outlook.com" style="color: #1E9FD8; text-decoration: none;">alaug@outlook.com</a></p>
-                <p style="margin-bottom: 20px;">version: 1.2026.02.02</p>
+                <p style="margin-bottom: 20px;">version: 1.2026.12.13</p>
             </div>
         </div>
     </div>

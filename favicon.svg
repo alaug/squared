@@ -1,15 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="white"/>
+      <rect x="65.2" y="17.2" width="17.6" height="17.6" fill="black" rx="2"/>
+      <rect x="17.2" y="65.2" width="17.6" height="17.6" fill="black" rx="2"/>
+    </mask>
+  </defs>
+  <g mask="url(#cutouts)">
   <!-- Top left square - filled -->
   <rect x="5" y="5" width="42" height="42" fill="#1E9FD8" rx="3"/>
   
   <!-- Top right square - hollow -->
   <rect x="53" y="5" width="42" height="42" fill="#1E9FD8" rx="3"/>
-  <rect x="65.2" y="17.2" width="17.6" height="17.6" fill="white" rx="2"/>
   
   <!-- Bottom left square - hollow -->
   <rect x="5" y="53" width="42" height="42" fill="#1E9FD8" rx="3"/>
-  <rect x="17.2" y="65.2" width="17.6" height="17.6" fill="white" rx="2"/>
   
   <!-- Bottom right square - filled -->
   <rect x="53" y="53" width="42" height="42" fill="#1E9FD8" rx="3"/>
+  </g>
 </svg>

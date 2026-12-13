@@ -174,12 +174,13 @@ body.game-active { align-items: center; }
 .home-screen.active { display: flex; }
 .home-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 60px; }
 .logo-container { display: flex; align-items: center; gap: 20px; }
-.logo-icon { display: grid; grid-template-columns: repeat(2, 36px); grid-template-rows: repeat(2, 36px); gap: 3.6px; }
-.logo-square { background: #1E9FD8; border-radius: 3px; position: relative; }
-.logo-square.hollow::after {
-    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 14.4px; height: 14.4px; background: white; border-radius: 2px;
+.logo-title { font-size: 42px; }
+.home-screen.active .logo-title { animation: reveal-title 0.8s ease-out both; }
+@keyframes reveal-title {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
+.logo-icon { display: block; width: 68.04px; height: 68.04px; flex-shrink: 0; }
 
 .menu { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 250px; max-width: calc(100vw - 80px); }
 .menu-button {
@@ -264,13 +265,16 @@ body.game-active { align-items: center; }
     .game-stat-value { font-size: 22px; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .home-screen.active .logo-title { animation: none; }
+}
+
 @media (max-width: 768px) {
     .home-core { gap: 40px; }
     .decorative-squares { inset: -20px; }
     .grid, .tutorial-grid { max-width: 86.25%; gap: 15px; }
     .logo-container { gap: 12px; }
-    .logo-icon { grid-template-columns: repeat(2, 28px); grid-template-rows: repeat(2, 28px); gap: 2.8px; }
-    .logo-square.hollow::after { width: 11.2px; height: 11.2px; }
+    .logo-icon { width: 52.92px; height: 52.92px; }
     .menu-button { font-size: 1.25em; }
     .tutorial-top { flex-direction: column; align-items: flex-start; }
     .tutorial-pattern-block { width: 100%; }
