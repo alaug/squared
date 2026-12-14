@@ -6,7 +6,7 @@
       <rect x="17.2" y="65.2" width="17.6" height="17.6" fill="black" rx="2"/>
     </mask>
   </defs>
-  <g mask="url(#cutouts)" transform="translate(6.6667 6.6667) scale(0.8667)">
+  <g mask="url(#cutouts)" transform="translate(13.88889 13.88889) scale(0.7222222)">
   <!-- Top left square - filled -->
   <rect x="5" y="5" width="42" height="42" fill="#1E9FD8" rx="3"/>
   
