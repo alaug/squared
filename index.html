@@ -421,7 +421,7 @@
                     const square = document.querySelector(`.square[data-index="${i}"]`);
                     if (square) {
                         square.style.backgroundColor = grid[i];
-                        square.classList.remove('exiting', 'selected', 'hint', 'wrong');
+                        square.classList.remove('exiting', 'selected', 'hint', 'wrong', 'just-entered');
                         square.classList.add('entering');
                         enteringSquares.push(square);
                     }
@@ -438,16 +438,28 @@
                     isResolvingMatch = false;
                     showMessage('', '');
                 };
+                if (!remainingAnimations) {
+                    isResolvingMatch = false;
+                    showMessage('', '');
+                    return;
+                }
                 enteringSquares.forEach(square => {
-                    square.addEventListener('animationend', event => {
+                    const onAnimationEnd = (event) => {
                         if (event.animationName !== 'square-enter') return;
-                        square.classList.remove('entering');
+                        finishSquare();
+                    };
+                    const finishSquare = () => {
+                        square.removeEventListener('animationend', onAnimationEnd);
+                        if (transitionToken !== boardTransitionToken || !square.classList.contains('entering')) return;
                         if (square.matches(':hover')) {
                             square.classList.add('just-entered');
                             square.addEventListener('pointerleave', () => square.classList.remove('just-entered'), { once: true });
                         }
+                        square.classList.remove('entering');
                         finishEntering();
-                    }, { once: true });
+                    };
+                    square.addEventListener('animationend', onAnimationEnd);
+                    setTimeout(finishSquare, 350);
                 });
             }, 200);
         }
