@@ -440,8 +440,12 @@
                 };
                 enteringSquares.forEach(square => {
                     square.addEventListener('animationend', event => {
-                        if (event.animationName !== 'square-enter' && event.animationName !== 'square-enter-hover') return;
+                        if (event.animationName !== 'square-enter') return;
                         square.classList.remove('entering');
+                        if (square.matches(':hover')) {
+                            square.classList.add('just-entered');
+                            square.addEventListener('pointerleave', () => square.classList.remove('just-entered'), { once: true });
+                        }
                         finishEntering();
                     }, { once: true });
                 });
