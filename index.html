@@ -411,6 +411,7 @@
 
             setTimeout(() => {
                 if (transitionToken !== boardTransitionToken) return;
+                const enteringSquares = [];
                 matchedSquares.forEach(i => {
                     const oldColor = grid[i];
                     const newColors = currentColors.filter(color => color !== oldColor);
@@ -422,6 +423,7 @@
                         square.style.backgroundColor = grid[i];
                         square.classList.remove('exiting', 'selected', 'hint', 'wrong');
                         square.classList.add('entering');
+                        enteringSquares.push(square);
                     }
                 });
                 selectedSquares = [];
@@ -430,12 +432,19 @@
                 renderPatternSquares('pattern', pattern);
                 updateSquareDisplay();
 
-                setTimeout(() => {
-                    if (transitionToken !== boardTransitionToken) return;
-                    matchedSquares.forEach(i => document.querySelector(`.square[data-index="${i}"]`)?.classList.remove('entering'));
+                let remainingAnimations = enteringSquares.length;
+                const finishEntering = () => {
+                    if (transitionToken !== boardTransitionToken || --remainingAnimations > 0) return;
                     isResolvingMatch = false;
                     showMessage('', '');
-                }, 200);
+                };
+                enteringSquares.forEach(square => {
+                    square.addEventListener('animationend', event => {
+                        if (event.animationName !== 'square-enter' && event.animationName !== 'square-enter-hover') return;
+                        square.classList.remove('entering');
+                        finishEntering();
+                    }, { once: true });
+                });
             }, 200);
         }
         function shakeSquares() {
