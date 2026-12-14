@@ -123,6 +123,10 @@ body.game-active { align-items: center; }
 .square.entering { animation: square-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; pointer-events: none; }
 .square.just-entered:hover { transform: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
 
+@media (hover: none), (pointer: coarse) {
+    .square:hover:not(.selected) { transform: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+}
+
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes square-exit { from { transform: translateY(-3px) scale(1); } to { transform: translateY(-3px) scale(0); } }
 @keyframes square-enter { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
