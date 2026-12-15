@@ -90,6 +90,17 @@
                     <div class="theme-options" id="themeOptions"></div>
                 </div>
             </div>
+            <div id="gamesTab" class="tab-panel" data-tab-panel="games">
+                <a class="app-tile" href="https://hexa.alaug.com">
+                    <span class="app-tile-icon">
+                        <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                            <path d="M 49.834437,13.278146 81.851895,31.307947 81.814174,50.081962 34.844258,22.223884"/>
+                            <path d="M 50,5 11.0289,27.5 v 45 L 50,95 88.9711,72.5 v -45 z m 0,8.6603 31.4711,18.165 V 68.1747 L 50,86.3397 18.5289,68.1747 V 31.8253 Z"/>
+                        </svg>
+                    </span>
+                    <span>Hexa</span>
+                </a>
+            </div>
             <div id="aboutTab" class="tab-panel" data-tab-panel="about">
                 <p style="margin-bottom: 20px;">created by: <strong>Austin Laugesen</strong></p>
                 <p style="margin-bottom: 20px;">email: <a href="mailto:alaug@outlook.com" style="color: #1E9FD8; text-decoration: none;">alaug@outlook.com</a></p>
@@ -542,7 +553,7 @@
             ).join('');
             
             // More tabs
-            document.getElementById('moreTabs').innerHTML = ['settings', 'about'].map(t => 
+            document.getElementById('moreTabs').innerHTML = ['settings', 'about', 'games'].map(t =>
                 `<button class="tab${t === 'settings' ? ' active' : ''}" data-tab="${t}" onclick="setActiveTab('moreTabs','${t}')">${t}</button>`
             ).join('');
             

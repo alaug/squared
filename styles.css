@@ -277,6 +277,19 @@ body.game-active { align-items: center; }
     width: 12px; height: 12px; background: #1E9FD8; border-radius: 50%;
 }
 
+/* Games */
+.app-tile {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+    color: #333; text-decoration: none; font-size: 14px; border-radius: 16px;
+}
+.app-tile-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 88px; height: 88px; border-radius: 16px; background: #008577; color: #fff;
+}
+.app-tile-icon svg { width: 56px; height: 56px; }
+.app-tile:hover .app-tile-icon { box-shadow: 0 4px 12px rgba(0, 133, 119, 0.25); }
+.app-tile:focus-visible { outline: 2px solid #008577; outline-offset: 4px; }
+
 /* Mobile */
 @media (max-width: 400px) {
     .game-stat-value { font-size: 22px; }
