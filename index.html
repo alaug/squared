@@ -203,7 +203,7 @@
             parent.querySelectorAll('.tab-panel').forEach(p => {
                 const isActive = p.dataset.tabPanel === tabKey;
                 p.classList.toggle('active', isActive);
-                p.style.display = isActive ? 'block' : 'none';
+                p.style.display = isActive ? '' : 'none';
             });
             if (containerId === 'tutorialTabs') tabKey === 'basics' ? startTutorial() : stopTutorialAnimation();
         }
@@ -306,7 +306,7 @@
             prevCoords = { leftX: -1, topY: -1, rightX: -1 }; loopIndex = 0; currentSolutionCoords = []; validSolutions = [];
             isResolvingMatch = false; boardTransitionToken++;
             gameStartTime = Date.now();
-            document.getElementById('gameScreen').style.display = 'block';
+            document.getElementById('gameScreen').style.display = '';
             document.getElementById('gameOverScreen').style.display = 'none';
             updateDisplay(); generateLevel();
         }
