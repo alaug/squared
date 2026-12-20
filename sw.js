@@ -1,4 +1,4 @@
-const CACHE_NAME = 'squared-cache-v1.39';
+const CACHE_NAME = 'squared-cache-v1.40';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,7 +6,12 @@ const ASSETS_TO_CACHE = [
   './favicon.svg',
   './apple-touch-icon.png',
   './icon-512.png',
-  './manifest.webmanifest'
+  './manifest.webmanifest',
+  './tiles/grass.svg',
+  './tiles/stone.svg',
+  './tiles/wood.svg',
+  './tiles/gem.svg',
+  './tiles/torch.svg'
 ];
 
 self.addEventListener('install', (event) => {

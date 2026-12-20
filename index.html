@@ -175,7 +175,8 @@
             ['#7FD45E', '#E8479D', '#FFA826', '#1E9FD8', '#7E8FD4'],
             ['#F5A623', '#7ED4D1', '#EC8C99', '#8FD47E', '#C96565'],
             ['#6B9370', '#B5D4A1', '#A8CEE2', '#D4C89E', '#E8B4B8'],
-            ['#2D3436', '#4A5F8C', '#B8C5E0', '#F4E63D', '#9BA653']
+            ['#2D3436', '#4A5F8C', '#B8C5E0', '#F4E63D', '#9BA653'],
+            ['tiles/grass.svg', 'tiles/stone.svg', 'tiles/wood.svg', 'tiles/gem.svg', 'tiles/torch.svg']
         ];
         const BOARD_SIZES = [5, 6, 7], DEFAULT_GRID_SIZE = 5, TUTORIAL_GRID_SIZE = 5, SCREENS = ['home', 'tutorial', 'more', 'stats', 'game'];
         let grid = [], pattern = [], selectedSquares = [], score = 0, timeLeft = 60, timer = null;
@@ -273,8 +274,16 @@
             currentColors = COLOR_THEMES[index];
             document.querySelectorAll('.theme-option').forEach((o, i) => {
                 o.classList.toggle('selected', i === index);
+                o.setAttribute('aria-pressed', i === index);
                 o.querySelector('.theme-radio').classList.toggle('selected', i === index);
             });
+        }
+
+        function applyTileAppearance(el, tile) {
+            const isImage = !tile.startsWith('#');
+            el.style.backgroundColor = isImage ? 'transparent' : tile;
+            el.style.backgroundImage = isImage ? `url("${tile}")` : 'none';
+            el.classList.toggle('image-tile', isImage);
         }
 
         function getBoardSize() {
@@ -355,7 +364,7 @@
             el.innerHTML = '';
             tutorialSquares = tutorialGrid.map(c => {
                 const s = document.createElement('div');
-                s.className = 'tutorial-square'; s.style.backgroundColor = c;
+                s.className = 'tutorial-square'; applyTileAppearance(s, c);
                 el.appendChild(s); return s;
             });
         }
@@ -447,7 +456,7 @@
             el.innerHTML = '';
             grid.forEach((c, i) => {
                 const s = document.createElement('div');
-                s.className = 'square'; s.style.backgroundColor = c; s.dataset.index = i;
+                s.className = 'square'; applyTileAppearance(s, c); s.dataset.index = i;
                 s.onclick = () => selectSquare(i);
                 el.appendChild(s);
             });
@@ -456,7 +465,7 @@
             const el = document.getElementById(id);
             if (!el) return;
             el.innerHTML = '';
-            arr.forEach(c => { const s = document.createElement('div'); s.className = 'pattern-square'; s.style.backgroundColor = c; el.appendChild(s); });
+            arr.forEach(c => { const s = document.createElement('div'); s.className = 'pattern-square'; applyTileAppearance(s, c); el.appendChild(s); });
         }
         function selectSquare(i) {
             if (isResolvingMatch) return;
@@ -505,7 +514,7 @@
                         : currentColors[Math.floor(Math.random() * currentColors.length)];
                     const square = document.querySelector(`.square[data-index="${i}"]`);
                     if (square) {
-                        square.style.backgroundColor = grid[i];
+                        applyTileAppearance(square, grid[i]);
                         square.classList.remove('exiting', 'selected', 'hint', 'wrong', 'just-entered');
                         square.classList.add('entering');
                         enteringSquares.push(square);
@@ -632,11 +641,14 @@
             
             // Theme options
             document.getElementById('themeOptions').innerHTML = COLOR_THEMES.map((theme, i) => 
-                `<div class="theme-option${i === 0 ? ' selected' : ''}" data-theme="${i}" onclick="selectTheme(${i})">
-                    <div class="theme-preview">${theme.map(c => `<div class="theme-color" style="background:${c}"></div>`).join('')}</div>
-                    <div class="theme-radio${i === 0 ? ' selected' : ''}"></div>
-                </div>`
+                `<button type="button" class="theme-option${i === 0 ? ' selected' : ''}" data-theme="${i}" aria-pressed="${i === 0}" aria-label="${i === 4 ? 'Minecraft-inspired pixel-art theme' : 'Color theme ' + (i + 1)}" onclick="selectTheme(${i})">
+                    <span class="theme-preview" aria-hidden="true">${theme.map(() => '<span class="theme-color"></span>').join('')}</span>
+                    <span class="theme-radio${i === 0 ? ' selected' : ''}" aria-hidden="true"></span>
+                </button>`
             ).join('');
+            document.querySelectorAll('.theme-option').forEach((option, i) => {
+                option.querySelectorAll('.theme-color').forEach((tile, j) => applyTileAppearance(tile, COLOR_THEMES[i][j]));
+            });
 
             document.getElementById('boardSizeOptions').innerHTML = BOARD_SIZES.map(size =>
                 `<button type="button" class="board-size-option" data-size="${size}" aria-pressed="false" onclick="selectBoardSize(${size})">${size}x${size}</button>`

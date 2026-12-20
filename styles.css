@@ -105,6 +105,7 @@ body.game-active { align-items: center; }
 .pattern-label { text-align: center; font-weight: 500; margin-bottom: 8px; color: #888; font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; }
 .pattern { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: fit-content; margin: 0 auto; }
 .pattern-square { width: 35px; height: 35px; border-radius: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+.image-tile { background-size: cover; background-position: center; background-repeat: no-repeat; image-rendering: pixelated; }
 
 .grid {
     --grid-spacing: 22px;
@@ -266,8 +267,9 @@ body.game-active { align-items: center; }
 .theme-options { display: flex; flex-direction: column; gap: 15px; }
 .theme-option {
     display: flex; align-items: center; justify-content: space-between; padding: 15px;
-    background: #fff; border-radius: 12px; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%; border: none; font: inherit; background: #fff; border-radius: 12px; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.theme-option:focus-visible { outline: 2px solid #1E9FD8; outline-offset: 3px; }
 .theme-option:hover { transform: translateX(3px); }
 .theme-option.selected { box-shadow: 0 0 0 2px #1E9FD8; }
 .theme-preview { display: flex; gap: 8px; }
@@ -330,6 +332,11 @@ body.game-active { align-items: center; }
     .screen { --tutorial-chrome: 393px; }
     .stat-card { padding-left: 10px; padding-right: 10px; }
     .stat-card .stat-label { font-size: 13px; }
+}
+
+@media (max-height: 700px) {
+    .theme-options { gap: 10px; }
+    .theme-option { padding: 10px; }
 }
 
 @media (max-height: 600px) {
@@ -406,6 +413,8 @@ body.game-active { align-items: center; }
 @media (max-height: 450px) and (min-width: 500px) {
     #settingsTab.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     #settingsTab .settings-section + .settings-section { margin-top: 0; }
-    #settingsTab .theme-options { grid-template-columns: 1fr; gap: 6px; }
-    #settingsTab .theme-option { padding: 5px 10px; }
+    #settingsTab .theme-options { grid-template-columns: 1fr; gap: 4px; }
+    #settingsTab .theme-option { padding: 3px 8px; }
+    #settingsTab .theme-color { width: 20px; height: 20px; }
+    #settingsTab .theme-radio { width: 20px; height: 20px; }
 }
