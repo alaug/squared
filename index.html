@@ -598,6 +598,7 @@
             } else if (type === 'skips') generateLevel();
             else if (type === 'timePlus') timeLeft += 10;
             updateDisplay();
+            document.getElementById(type + 'Action').classList.add('just-used');
         }
 
         // Hash routing
@@ -608,6 +609,12 @@
 
         // Initialize UI
         function initUI() {
+            document.querySelectorAll('.action-item').forEach(button => {
+                button.addEventListener('pointerdown', () => button.classList.remove('just-used'));
+                button.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') button.classList.remove('just-used');
+                });
+            });
             // Menu buttons
             const menuItems = [
                 { name: 'Play', screen: 'game', icon: '<path d="M7 3.5a1.5 1.5 0 0 1 2.3-1.3l13 8.5a1.5 1.5 0 0 1 0 2.6l-13 8.5A1.5 1.5 0 0 1 7 20.5Z"/>' },
