@@ -153,7 +153,7 @@
                     <div class="pattern-section"><div class="pattern-container"><div class="pattern" id="pattern"></div></div></div>
                     <div class="score-section"><div class="score"><span class="game-stat-label">Score</span><span class="game-stat-value" id="score">0</span></div></div>
                 </div>
-                <div class="message" id="message"></div>
+                <div class="message" aria-hidden="true"></div>
                 <div class="grid" id="grid"></div>
                 <div class="game-actions">
                     <button type="button" class="action-item" id="timePlusAction" onclick="usePowerUp('timePlus')"><span class="action-label">+Time</span><span class="action-count" id="timePlusCount">5</span></button>
@@ -479,7 +479,6 @@
             }
             const dx1 = tr.col - tl.col, dx2 = br.col - bl.col, dy1 = bl.row - tl.row, dy2 = br.row - tr.row;
             if (dx1 === dx2 && dy1 === dy2 && dx1 === dy1) {
-                showMessage('Perfect! ✓', 'success');
                 score += 4;
                 timeLeft += 5;
                 updateDisplay();
@@ -522,11 +521,9 @@
                 const finishEntering = () => {
                     if (transitionToken !== boardTransitionToken || --remainingAnimations > 0) return;
                     isResolvingMatch = false;
-                    showMessage('', '');
                 };
                 if (!remainingAnimations) {
                     isResolvingMatch = false;
-                    showMessage('', '');
                     return;
                 }
                 enteringSquares.forEach(square => {
@@ -571,11 +568,6 @@
             s.gamesByBoardSize[gridSize] = (s.gamesByBoardSize[gridSize] ?? 0) + 1;
             s.lastGameDate = Date.now();
             saveStats(s);
-        }
-        function showMessage(text, type) {
-            const el = document.getElementById('message');
-            if (text) { el.textContent = text; el.className = 'message ' + type + ' show'; }
-            else { el.classList.remove('show'); setTimeout(() => { el.textContent = ''; el.className = 'message'; }, 300); }
         }
         function updateDisplay() {
             document.getElementById('timer').textContent = timeLeft;
