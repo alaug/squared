@@ -89,6 +89,10 @@
                     <div class="setting-label">theme</div>
                     <div class="theme-options" id="themeOptions"></div>
                 </div>
+                <div class="settings-section">
+                    <div class="setting-label" id="boardSizeLabel">board size</div>
+                    <div class="board-size-options" id="boardSizeOptions" role="group" aria-labelledby="boardSizeLabel"></div>
+                </div>
             </div>
             <div id="gamesTab" class="tab-panel" data-tab-panel="games">
                 <a class="app-tile" href="https://hexa.alaug.com">
@@ -163,8 +167,9 @@
             ['#6B9370', '#B5D4A1', '#A8CEE2', '#D4C89E', '#E8B4B8'],
             ['#2D3436', '#4A5F8C', '#B8C5E0', '#F4E63D', '#9BA653']
         ];
-        const GRID_SIZE = 5, SCREENS = ['home', 'tutorial', 'more', 'stats', 'game'];
+        const BOARD_SIZES = [5, 6, 7], DEFAULT_GRID_SIZE = 5, TUTORIAL_GRID_SIZE = 5, SCREENS = ['home', 'tutorial', 'more', 'stats', 'game'];
         let grid = [], pattern = [], selectedSquares = [], score = 0, timeLeft = 60, timer = null;
+        let gridSize = DEFAULT_GRID_SIZE;
         let validSolutions = [], hintSquare = null, selectedThemeIndex = 0, currentColors = COLOR_THEMES[0];
         let powerUps = { hints: 5, skips: 5, timePlus: 5 };
         let prevCoords = { leftX: -1, topY: -1, rightX: -1 }, loopIndex = 0, currentSolutionCoords = [];
@@ -231,6 +236,34 @@
             });
         }
 
+        function getBoardSize() {
+            try {
+                const saved = localStorage.getItem('squaredBoardSize');
+                if (saved === null) return DEFAULT_GRID_SIZE;
+                const size = Number(saved);
+                if (BOARD_SIZES.includes(size)) return size;
+                console.warn('Invalid saved board size:', saved);
+            } catch (error) {
+                console.warn('Could not load board size:', error);
+            }
+            return DEFAULT_GRID_SIZE;
+        }
+        function selectBoardSize(size, save = true) {
+            if (!BOARD_SIZES.includes(size)) {
+                console.warn('Invalid board size:', size);
+                return;
+            }
+            gridSize = size;
+            document.getElementById('grid').style.setProperty('--grid-size', size);
+            document.querySelectorAll('.board-size-option').forEach(option => {
+                option.setAttribute('aria-pressed', Number(option.dataset.size) === size);
+            });
+            if (save) {
+                try { localStorage.setItem('squaredBoardSize', String(size)); }
+                catch (error) { console.warn('Could not save board size:', error); }
+            }
+        }
+
         // Decorative squares animation
         function initDecorativeSquares() {
             document.querySelectorAll('.decorative-pattern').forEach(p => {
@@ -263,7 +296,7 @@
             stopTutorialAnimation();
             tutorialAnimationCount = 0; tutorialPrevCoords = { leftX: -1, topY: -1, rightX: -1 }; tutorialLoopIndex = 0;
             tutorialPattern = []; tutorialCurrentSolutionCoords = [];
-            tutorialGrid = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
+            tutorialGrid = Array.from({ length: TUTORIAL_GRID_SIZE * TUTORIAL_GRID_SIZE }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
             renderTutorialGrid();
             tutorialPickSolution();
             tutorialTimer = setInterval(tutorialPickSolution, 4500);
@@ -288,7 +321,7 @@
         function tutorialPickSolution() {
             if (!tutorialGrid.length) return;
             const sideLen = tutorialAnimationCount % 2 === 0 ? 0 : 2;
-            getNewPattern(GRID_SIZE, tutorialGrid, sideLen, tutorialPrevCoords, true);
+            getNewPattern(TUTORIAL_GRID_SIZE, tutorialGrid, sideLen, tutorialPrevCoords, true);
             renderPatternSquares('tutorialPattern', tutorialPattern);
             tutorialSquares.forEach(s => s.classList.remove('highlight'));
             tutorialCurrentSolutionCoords.forEach(i => tutorialSquares[i]?.classList.add('highlight'));
@@ -313,8 +346,8 @@
         function generateLevel() {
             clearInterval(timer); boardTransitionToken++; isResolvingMatch = false;
             selectedSquares = []; hintSquare = null; timeLeft = 45;
-            grid = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
-            getNewPattern(GRID_SIZE, grid, -1, prevCoords, false);
+            grid = Array.from({ length: gridSize * gridSize }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
+            getNewPattern(gridSize, grid, -1, prevCoords, false);
             renderGrid(); renderPatternSquares('pattern', pattern); updateDisplay();
             timer = setInterval(() => { if (--timeLeft <= 0) gameOver(); updateDisplay(); }, 1000);
         }
@@ -397,7 +430,7 @@
             });
         }
         function checkSolution() {
-            const pos = selectedSquares.map(i => ({ i, row: Math.floor(i / GRID_SIZE), col: i % GRID_SIZE })).sort((a, b) => a.row - b.row || a.col - b.col);
+            const pos = selectedSquares.map(i => ({ i, row: Math.floor(i / gridSize), col: i % gridSize })).sort((a, b) => a.row - b.row || a.col - b.col);
             const [tl, tr, bl, br] = pos;
             if (grid[tl.i] !== pattern[0] || grid[tr.i] !== pattern[1] || grid[bl.i] !== pattern[2] || grid[br.i] !== pattern[3]) {
                 shakeSquares(); return;
@@ -439,7 +472,7 @@
                 });
                 selectedSquares = [];
                 hintSquare = null;
-                getNewPattern(GRID_SIZE, grid, -1, prevCoords, false);
+                getNewPattern(gridSize, grid, -1, prevCoords, false);
                 renderPatternSquares('pattern', pattern);
                 updateSquareDisplay();
 
@@ -564,6 +597,11 @@
                     <div class="theme-radio${i === 0 ? ' selected' : ''}"></div>
                 </div>`
             ).join('');
+
+            document.getElementById('boardSizeOptions').innerHTML = BOARD_SIZES.map(size =>
+                `<button type="button" class="board-size-option" data-size="${size}" aria-pressed="false" onclick="selectBoardSize(${size})">${size}x${size}</button>`
+            ).join('');
+            selectBoardSize(getBoardSize(), false);
         }
 
         window.addEventListener('hashchange', handleHashChange);

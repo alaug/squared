@@ -107,7 +107,8 @@ body.game-active { align-items: center; }
 .pattern-square { width: 35px; height: 35px; border-radius: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
 
 .grid {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; width: 75%; width: min(75%, calc(100dvh - var(--game-chrome) - env(safe-area-inset-bottom, 0px)));
+    --grid-spacing: 22px;
+    display: grid; grid-template-columns: repeat(var(--grid-size, 5), minmax(0, 1fr)); gap: calc(var(--grid-spacing) * 5 / var(--grid-size, 5)); width: 75%; width: min(75%, calc(100dvh - var(--game-chrome) - env(safe-area-inset-bottom, 0px)));
     margin-bottom: 35px; padding: 10px; max-width: 75%; margin-left: auto; margin-right: auto;
 }
 .square {
@@ -260,6 +261,7 @@ body.game-active { align-items: center; }
 
 /* Settings */
 .settings-section { margin-bottom: 30px; }
+.settings-section + .settings-section { margin-top: 20px; }
 .setting-label { font-size: 0.9em; font-weight: 600; margin-bottom: 10px; color: #333; }
 .theme-options { display: flex; flex-direction: column; gap: 15px; }
 .theme-option {
@@ -276,6 +278,14 @@ body.game-active { align-items: center; }
     content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     width: 12px; height: 12px; background: #1E9FD8; border-radius: 50%;
 }
+.board-size-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.board-size-option {
+    min-height: 44px; padding: 8px 4px; background: #fff; color: #333; border: 1px solid #e2e5e9;
+    border-radius: 10px; font: inherit; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.board-size-option:hover { border-color: #1E9FD8; }
+.board-size-option[aria-pressed="true"] { color: #1E9FD8; border-color: #1E9FD8; box-shadow: 0 0 0 1px #1E9FD8; }
+.board-size-option:focus-visible { outline: 2px solid #1E9FD8; outline-offset: 3px; }
 
 /* Games */
 .app-tile {
@@ -304,8 +314,8 @@ body.game-active { align-items: center; }
 
 @media (max-width: 768px) {
     .home-core { gap: 60px; }
-    .grid { max-width: 86.25%; width: min(86.25%, calc(100dvh - var(--game-chrome) - env(safe-area-inset-bottom, 0px))); }
-    .grid, .tutorial-grid { gap: 15px; }
+    .grid { --grid-spacing: 15px; max-width: 86.25%; width: min(86.25%, calc(100dvh - var(--game-chrome) - env(safe-area-inset-bottom, 0px))); }
+    .tutorial-grid { gap: 15px; }
     .logo-container { gap: 12px; }
     .logo-icon { width: 52.92px; height: 52.92px; }
     .menu-button { font-size: 1.25em; }
@@ -337,6 +347,7 @@ body.game-active { align-items: center; }
     .tutorial-packs { margin-top: 15px; gap: 12px; }
     .tutorial-pack { gap: 8px; }
     .settings-section { margin-bottom: 0; }
+    .settings-section + .settings-section { margin-top: 12px; }
     .theme-options { gap: 8px; }
     .theme-option { padding: 10px; }
     .stat-card { padding: 15px 20px; }
@@ -362,7 +373,7 @@ body.game-active { align-items: center; }
     .message { grid-column: 1; grid-row: 2; margin-bottom: 0; }
     .grid {
         grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; max-width: none;
-        width: 100%; gap: 12px;
+        width: 100%; --grid-spacing: 12px;
     }
     .game-actions { grid-column: 1; grid-row: 3; align-self: end; }
     .action-item { gap: 4px; padding: 8px 2px; }
@@ -378,4 +389,11 @@ body.game-active { align-items: center; }
     .theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .theme-preview { gap: 5px; }
     .theme-color { width: 24px; height: 24px; }
+}
+
+@media (max-height: 450px) and (min-width: 500px) {
+    #settingsTab.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    #settingsTab .settings-section + .settings-section { margin-top: 0; }
+    #settingsTab .theme-options { grid-template-columns: 1fr; gap: 6px; }
+    #settingsTab .theme-option { padding: 5px 10px; }
 }
