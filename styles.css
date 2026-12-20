@@ -183,7 +183,7 @@ body.game-active { align-items: center; }
     from { opacity: 0; clip-path: inset(0 100% 0 0); }
     to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
-.logo-icon { display: block; width: 68.04px; height: 68.04px; flex-shrink: 0; }
+.logo-icon { display: block; width: 71.64px; height: 71.64px; flex-shrink: 0; }
 .logo-sq, .logo-cutout { transform-box: fill-box; transform-origin: center; }
 .home-screen.active .logo-sq-tl { animation: logo-grow 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
 .home-screen.active .logo-sq-tr { animation: logo-grow 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
@@ -317,7 +317,7 @@ body.game-active { align-items: center; }
     .grid { --grid-spacing: 15px; max-width: 86.25%; width: min(86.25%, calc(100dvh - var(--game-chrome) - env(safe-area-inset-bottom, 0px))); }
     .tutorial-grid { gap: 15px; }
     .logo-container { gap: 12px; }
-    .logo-icon { width: 52.92px; height: 52.92px; }
+    .logo-icon { width: 55.72px; height: 55.72px; }
     .menu-button { font-size: 1.25em; }
     .tutorial-top { flex-direction: column; align-items: flex-start; }
     .tutorial-pattern-block { width: 100%; }
