@@ -258,6 +258,9 @@ body.game-active { align-items: center; }
 .stat-card.wide { grid-column: span 2; }
 .stat-card .stat-value { font-size: 32px; font-weight: 700; color: #1E9FD8; margin-bottom: 8px; }
 .stat-card .stat-label { font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+.stat-breakdown-value { font-size: 24px; font-weight: 700; color: #1E9FD8; }
+.stat-breakdown-label { font-size: 13px; color: #666; }
 
 /* Settings */
 .settings-section { margin-bottom: 30px; }
@@ -303,6 +306,7 @@ body.game-active { align-items: center; }
 /* Mobile */
 @media (max-width: 400px) {
     .game-stat-value { font-size: 22px; }
+    .stat-card { padding-top: 20px; padding-bottom: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -327,6 +331,8 @@ body.game-active { align-items: center; }
 
 @media (max-width: 360px) {
     .screen { --tutorial-chrome: 393px; }
+    .stat-card { padding-left: 10px; padding-right: 10px; }
+    .stat-card .stat-label { font-size: 13px; }
 }
 
 @media (max-height: 600px) {
@@ -350,7 +356,8 @@ body.game-active { align-items: center; }
     .settings-section + .settings-section { margin-top: 12px; }
     .theme-options { gap: 8px; }
     .theme-option { padding: 10px; }
-    .stat-card { padding: 15px 20px; }
+    .stat-card { padding-top: 15px; padding-bottom: 15px; }
+    .stats-container { gap: 12px; }
 }
 
 @media (max-height: 600px) and (max-width: 360px) {
@@ -389,6 +396,14 @@ body.game-active { align-items: center; }
     .theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .theme-preview { gap: 5px; }
     .theme-color { width: 24px; height: 24px; }
+    .stats-container { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stat-card { padding: 8px; }
+    .stat-card.wide { grid-column: auto; }
+    .stat-card .stat-value { font-size: 24px; margin-bottom: 4px; }
+    .stat-card .stat-label { font-size: 11px; letter-spacing: 0.3px; }
+    .stat-breakdown { gap: 4px; margin-bottom: 4px; }
+    .stat-breakdown-value { font-size: 18px; }
+    .stat-breakdown-label { font-size: 10px; }
 }
 
 @media (max-height: 450px) and (min-width: 500px) {

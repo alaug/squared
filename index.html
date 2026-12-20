@@ -125,6 +125,16 @@
                 <div class="stat-card"><div class="stat-value" id="statGamesPlayed">0</div><div class="stat-label">Games Played</div></div>
                 <div class="stat-card"><div class="stat-value" id="statHighScore">0</div><div class="stat-label">High Score</div></div>
                 <div class="stat-card wide"><div class="stat-value" id="statLongestGame">0s</div><div class="stat-label">Longest Game</div></div>
+                <div class="stat-card"><div class="stat-value" id="statGamesWithoutPowerUps">0</div><div class="stat-label">Games Without Power Ups</div></div>
+                <div class="stat-card"><div class="stat-value" id="statDaysSinceLastGame">—</div><div class="stat-label">Days Since Last Game</div></div>
+                <div class="stat-card wide">
+                    <div class="stat-breakdown">
+                        <div><div class="stat-breakdown-value" data-board-size="5">0</div><div class="stat-breakdown-label">5x5</div></div>
+                        <div><div class="stat-breakdown-value" data-board-size="6">0</div><div class="stat-breakdown-label">6x6</div></div>
+                        <div><div class="stat-breakdown-value" data-board-size="7">0</div><div class="stat-breakdown-label">7x7</div></div>
+                    </div>
+                    <div class="stat-label">Games by Board Size</div>
+                </div>
             </div>
         </div>
     </div>
@@ -178,6 +188,7 @@
         let tutorialTimer = null, tutorialAnimationCount = 0;
         let tutorialPrevCoords = { leftX: -1, topY: -1, rightX: -1 }, tutorialLoopIndex = 0;
         let gameStartTime = null, isResolvingMatch = false, boardTransitionToken = 0;
+        let usedPowerUp = false, gameFinished = false, statsTimer = null;
 
         // Unified screen navigation
         function showScreen(name, updateHash = true) {
@@ -194,7 +205,12 @@
             else { stopDecorativeTimer(); stopTutorialAnimation(); }
             
             if (name === 'tutorial') setActiveTab('tutorialTabs', 'basics');
-            if (name === 'stats') loadStats();
+            if (name === 'stats') {
+                loadStats();
+                if (!statsTimer) statsTimer = setInterval(loadStats, 60000);
+            } else if (statsTimer) {
+                clearInterval(statsTimer); statsTimer = null;
+            }
             if (name === 'game') startGame();
             
             if (updateHash) history.pushState(null, '', name === 'home' ? window.location.pathname : '#' + (name === 'game' ? 'play' : name));
@@ -215,15 +231,40 @@
 
         // Stats management
         function getStats() {
-            try { return { gamesPlayed: 0, highScore: 0, longestGame: 0, ...JSON.parse(localStorage.getItem('squaredStats') || '{}') }; }
-            catch { return { gamesPlayed: 0, highScore: 0, longestGame: 0 }; }
+            const defaults = { gamesPlayed: 0, highScore: 0, longestGame: 0, gamesWithoutPowerUps: 0, gamesByBoardSize: { 5: 0, 6: 0, 7: 0 }, lastGameDate: null };
+            try {
+                const saved = JSON.parse(localStorage.getItem('squaredStats') || '{}');
+                return { ...defaults, ...saved, gamesByBoardSize: { ...defaults.gamesByBoardSize, ...saved?.gamesByBoardSize } };
+            } catch (error) {
+                console.warn('Could not load stats:', error);
+                return defaults;
+            }
         }
-        function saveStats(s) { try { localStorage.setItem('squaredStats', JSON.stringify(s)); } catch {} }
+        function saveStats(s) {
+            try { localStorage.setItem('squaredStats', JSON.stringify(s)); }
+            catch (error) { console.warn('Could not save stats:', error); }
+        }
+        function getDaysSinceLastGame(value, now = new Date()) {
+            if (value === null || value === undefined) return null;
+            const dateValue = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00' : value;
+            const last = new Date(dateValue);
+            if (Number.isNaN(last.getTime())) return null;
+            const day = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+            return Math.max(0, Math.floor((day(now) - day(last)) / 86400000));
+        }
         function loadStats() {
             const s = getStats();
             document.getElementById('statGamesPlayed').textContent = s.gamesPlayed;
             document.getElementById('statHighScore').textContent = s.highScore;
             document.getElementById('statLongestGame').textContent = s.longestGame + 's';
+            document.getElementById('statGamesWithoutPowerUps').textContent = s.gamesWithoutPowerUps;
+            document.querySelectorAll('[data-board-size]').forEach(el => {
+                el.textContent = s.gamesByBoardSize[el.dataset.boardSize] ?? 0;
+            });
+            const days = getDaysSinceLastGame(s.lastGameDate);
+            const daysEl = document.getElementById('statDaysSinceLastGame');
+            daysEl.textContent = days === null ? '—' : days;
+            daysEl.title = days === null ? 'No game recorded yet' : '';
         }
 
         // Theme selection
@@ -336,6 +377,7 @@
         // Game
         function startGame() {
             score = 0; timeLeft = 45; selectedSquares = []; powerUps = { hints: 5, skips: 5, timePlus: 5 };
+            usedPowerUp = false; gameFinished = false;
             prevCoords = { leftX: -1, topY: -1, rightX: -1 }; loopIndex = 0; currentSolutionCoords = []; validSolutions = [];
             isResolvingMatch = false; boardTransitionToken++;
             gameStartTime = Date.now();
@@ -515,6 +557,8 @@
             setTimeout(() => { selectedSquares = []; updateSquareDisplay(); updateDisplay(); }, 50);
         }
         function gameOver() {
+            if (gameFinished) return;
+            gameFinished = true;
             clearInterval(timer);
             boardTransitionToken++; isResolvingMatch = false;
             document.getElementById('gameScreen').style.display = 'none';
@@ -523,6 +567,9 @@
             const dur = gameStartTime ? Math.floor((Date.now() - gameStartTime) / 1000) : 0;
             const s = getStats();
             s.gamesPlayed++; s.highScore = Math.max(s.highScore, score); s.longestGame = Math.max(s.longestGame, dur);
+            if (!usedPowerUp) s.gamesWithoutPowerUps++;
+            s.gamesByBoardSize[gridSize] = (s.gamesByBoardSize[gridSize] ?? 0) + 1;
+            s.lastGameDate = Date.now();
             saveStats(s);
         }
         function showMessage(text, type) {
@@ -542,6 +589,7 @@
         function usePowerUp(type) {
             if (powerUps[type] <= 0) return;
             powerUps[type]--;
+            usedPowerUp = true;
             if (type === 'hints' && validSolutions.length) {
                 hintSquare = validSolutions[Math.floor(Math.random() * validSolutions.length)][0];
                 updateSquareDisplay();
