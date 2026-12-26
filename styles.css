@@ -103,6 +103,9 @@ body.game-active { align-items: center; }
 .timer, .score { display: flex; flex-direction: column; align-items: center; color: #333; }
 .game-stat-label { font-size: 16px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; }
 .game-stat-value { font-size: 28px; font-weight: 500; }
+.score-section { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.streak-info { display: flex; align-items: center; gap: 6px; color: #666; font-size: 12px; white-space: nowrap; }
+#multiplier { color: #1E9FD8; font-weight: 600; }
 .pattern-section { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .pattern-container { display: flex; flex-direction: column; align-items: center; }
 .pattern-label { text-align: center; font-weight: 500; margin-bottom: 8px; color: #888; font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; }
@@ -137,7 +140,7 @@ body.game-active { align-items: center; }
     50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.8), 0 0 45px rgba(255, 215, 0, 0.6), 0 0 0 3px rgba(255, 215, 0, 0.7); }
 }
 
-.message { min-height: 25px; margin-bottom: 15px; }
+.message { min-height: 25px; margin-bottom: 15px; color: #1E9FD8; font-weight: 600; text-align: center; }
 
 .button {
     width: 100%; padding: 12px; font-size: 1em; font-weight: 500;
@@ -163,6 +166,7 @@ body.game-active { align-items: center; }
 .game-over { text-align: center; }
 .game-over h2 { color: #667eea; margin-bottom: 15px; }
 .final-score { font-size: 2em; color: #27ae60; margin: 20px 0; }
+.final-streak { color: #666; margin: 0 0 20px; }
 
 /* Home Screen */
 .home-screen {

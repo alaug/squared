@@ -151,9 +151,12 @@
                 <div class="top-section">
                     <div class="timer-section"><div class="timer"><span class="game-stat-label">Time</span><span class="game-stat-value" id="timer">60</span></div></div>
                     <div class="pattern-section"><div class="pattern-container"><div class="pattern" id="pattern"></div></div></div>
-                    <div class="score-section"><div class="score"><span class="game-stat-label">Score</span><span class="game-stat-value" id="score">0</span></div></div>
+                    <div class="score-section">
+                        <div class="score"><span class="game-stat-label">Score</span><span class="game-stat-value" id="score">0</span></div>
+                        <div class="streak-info"><span>Streak <span id="streak">0</span></span><span id="multiplier">1×</span></div>
+                    </div>
                 </div>
-                <div class="message" aria-hidden="true"></div>
+                <div class="message" id="reward" aria-live="polite"></div>
                 <div class="grid" id="grid"></div>
                 <div class="game-actions">
                     <button type="button" class="action-item" id="timePlusAction" onclick="usePowerUp('timePlus')"><span class="action-label">+Time</span><span class="action-count" id="timePlusCount">5</span></button>
@@ -164,6 +167,7 @@
             <div id="gameOverScreen" style="display: none;" class="game-over">
                 <h2>Game Over!</h2>
                 <div class="final-score">Final Score: <span id="finalScore">0</span></div>
+                <div class="final-streak">Best Streak: <span id="bestStreak">0</span></div>
                 <button class="button" onclick="startGame()">Play Again</button>
             </div>
         </div>
@@ -180,6 +184,7 @@
         ];
         const BOARD_SIZES = [5, 6, 7], DEFAULT_GRID_SIZE = 5, TUTORIAL_GRID_SIZE = 5, SCREENS = ['home', 'tutorial', 'more', 'stats', 'game'];
         let grid = [], pattern = [], selectedSquares = [], score = 0, timeLeft = 60, timer = null;
+        let streak = 0, bestStreak = 0, multiplier = 1;
         let gridSize = DEFAULT_GRID_SIZE;
         let validSolutions = [], hintSquare = null, selectedThemeIndex = 0, currentColors = COLOR_THEMES[0];
         let powerUps = { hints: 5, skips: 5, timePlus: 5 };
@@ -386,6 +391,7 @@
         // Game
         function startGame() {
             score = 0; timeLeft = 45; selectedSquares = []; powerUps = { hints: 5, skips: 5, timePlus: 5 };
+            streak = 0; bestStreak = 0; multiplier = 1; setReward('');
             usedPowerUp = false; gameFinished = false;
             prevCoords = { leftX: -1, topY: -1, rightX: -1 }; loopIndex = 0; currentSolutionCoords = []; validSolutions = [];
             isResolvingMatch = false; boardTransitionToken++;
@@ -397,6 +403,7 @@
         function generateLevel() {
             clearInterval(timer); boardTransitionToken++; isResolvingMatch = false;
             selectedSquares = []; hintSquare = null; timeLeft = 45;
+            setReward('');
             grid = Array.from({ length: gridSize * gridSize }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
             getNewPattern(gridSize, grid, -1, prevCoords, false);
             renderGrid(); renderPatternSquares('pattern', pattern); updateDisplay();
@@ -468,7 +475,7 @@
             arr.forEach(c => { const s = document.createElement('div'); s.className = 'pattern-square'; applyTileAppearance(s, c); el.appendChild(s); });
         }
         function selectSquare(i) {
-            if (isResolvingMatch) return;
+            if (gameFinished || isResolvingMatch) return;
             selectedSquares = selectedSquares.includes(i) ? selectedSquares.filter(x => x !== i) : selectedSquares.length < 4 ? [...selectedSquares, i] : selectedSquares;
             updateSquareDisplay(); updateDisplay();
             if (selectedSquares.length === 4) checkSolution();
@@ -488,11 +495,20 @@
             }
             const dx1 = tr.col - tl.col, dx2 = br.col - bl.col, dy1 = bl.row - tl.row, dy2 = br.row - tr.row;
             if (dx1 === dx2 && dy1 === dy2 && dx1 === dy1) {
-                score += 4;
+                streak++;
+                bestStreak = Math.max(bestStreak, streak);
+                multiplier = streak >= 6 ? 3 : streak >= 3 ? 2 : 1;
+                const reward = 4 * multiplier;
+                score += reward;
+                setReward('+' + reward + ' points');
                 timeLeft += 3;
                 updateDisplay();
                 replaceMatchedSquares();
             } else shakeSquares();
+        }
+        function setReward(message) {
+            const reward = document.getElementById('reward');
+            if (reward.textContent !== message) reward.textContent = message;
         }
         function replaceMatchedSquares() {
             isResolvingMatch = true;
@@ -556,6 +572,7 @@
             }, 200);
         }
         function shakeSquares() {
+            streak = 0; multiplier = 1; setReward(''); updateDisplay();
             selectedSquares.forEach(i => {
                 const s = document.querySelector(`[data-index="${i}"]`);
                 s.classList.add('wrong'); setTimeout(() => s.classList.remove('wrong'), 400);
@@ -570,6 +587,7 @@
             document.getElementById('gameScreen').style.display = 'none';
             document.getElementById('gameOverScreen').style.display = 'block';
             document.getElementById('finalScore').textContent = score;
+            document.getElementById('bestStreak').textContent = bestStreak;
             const dur = gameStartTime ? Math.floor((Date.now() - gameStartTime) / 1000) : 0;
             const s = getStats();
             s.gamesPlayed++; s.highScore = Math.max(s.highScore, score); s.longestGame = Math.max(s.longestGame, dur);
@@ -581,6 +599,9 @@
         function updateDisplay() {
             document.getElementById('timer').textContent = timeLeft;
             document.getElementById('score').textContent = score;
+            const streakEl = document.getElementById('streak'), multiplierEl = document.getElementById('multiplier');
+            if (streakEl.textContent !== String(streak)) streakEl.textContent = streak;
+            if (multiplierEl.textContent !== multiplier + '×') multiplierEl.textContent = multiplier + '×';
             ['hints', 'skips', 'timePlus'].forEach(k => {
                 const id = k === 'timePlus' ? 'timePlusCount' : k + 'Count';
                 document.getElementById(id).textContent = powerUps[k];
@@ -633,6 +654,7 @@
             
             // Tutorial packs
             const packs = [
+                { title: 'Streaks', desc: 'Consecutive correct matches earn 2× points from the third match and 3× from the sixth. An incorrect selection resets your streak; skipping a pattern does not.' },
                 { title: 'Hints', desc: 'Reveal a square within the current pattern so you can lock in on the right spot faster.' },
                 { title: 'Skips', desc: 'Move on to a brand new pattern with no penalty if the current board feels tricky.' },
                 { title: 'Time +', desc: 'Pause the countdown timer long enough to finish the pattern without pressure.' }
