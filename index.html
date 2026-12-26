@@ -95,15 +95,23 @@
                 </div>
             </div>
             <div id="gamesTab" class="tab-panel" data-tab-panel="games">
-                <a class="app-tile" href="https://hexa.alaug.com">
-                    <span class="app-tile-icon">
-                        <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-                            <path d="M 49.834437,13.278146 81.851895,31.307947 81.814174,50.081962 34.844258,22.223884"/>
-                            <path d="M 50,5 11.0289,27.5 v 45 L 50,95 88.9711,72.5 v -45 z m 0,8.6603 31.4711,18.165 V 68.1747 L 50,86.3397 18.5289,68.1747 V 31.8253 Z"/>
-                        </svg>
-                    </span>
-                    <span>Hexa</span>
-                </a>
+                <div class="games-grid">
+                    <a class="app-tile game-tile" href="https://cirque.alaug.com" target="_blank" rel="noopener noreferrer">
+                        <span class="app-tile-icon game-tile-icon-wrap">
+                            <img class="app-tile-image game-tile-icon" src="https://cirque.alaug.com/apple-touch-icon.png" alt="" width="72" height="72">
+                        </span>
+                        <span class="app-tile-name game-tile-name">Cirque</span>
+                    </a>
+                    <a class="app-tile game-tile" href="https://hexa.alaug.com" target="_blank" rel="noopener noreferrer">
+                        <span class="app-tile-icon game-tile-icon-wrap app-tile-hexa">
+                            <svg class="app-tile-image game-tile-icon" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                                <path d="M 49.834437,13.278146 81.851895,31.307947 81.814174,50.081962 34.844258,22.223884"/>
+                                <path d="M 50,5 11.0289,27.5 v 45 L 50,95 88.9711,72.5 v -45 z m 0,8.6603 31.4711,18.165 V 68.1747 L 50,86.3397 18.5289,68.1747 V 31.8253 Z"/>
+                            </svg>
+                        </span>
+                        <span class="app-tile-name game-tile-name">Hexa</span>
+                    </a>
+                </div>
             </div>
             <div id="aboutTab" class="tab-panel" data-tab-panel="about">
                 <p style="margin-bottom: 20px;">created by: <strong>Austin Laugesen</strong></p>

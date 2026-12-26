@@ -1,4 +1,4 @@
-const CACHE_NAME = 'squared-cache-v1.44';
+const CACHE_NAME = 'squared-cache-v1.46';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
