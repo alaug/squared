@@ -400,6 +400,7 @@
 
         // Game
         function startGame() {
+            clearInterval(timer);
             score = 0; timeLeft = 45; selectedSquares = []; powerUps = { hints: 5, skips: 5, timePlus: 5 };
             streak = 0; bestStreak = 0; multiplier = 1; setReward('');
             usedPowerUp = false; gameFinished = false;
@@ -409,15 +410,15 @@
             document.getElementById('gameScreen').style.display = '';
             document.getElementById('gameOverScreen').style.display = 'none';
             updateDisplay(); generateLevel();
+            timer = setInterval(() => { if (--timeLeft <= 0) gameOver(); updateDisplay(); }, 1000);
         }
         function generateLevel() {
-            clearInterval(timer); boardTransitionToken++; isResolvingMatch = false;
-            selectedSquares = []; hintSquare = null; timeLeft = 45;
+            boardTransitionToken++; isResolvingMatch = false;
+            selectedSquares = []; hintSquare = null;
             setReward('');
             grid = Array.from({ length: gridSize * gridSize }, () => currentColors[Math.floor(Math.random() * currentColors.length)]);
             getNewPattern(gridSize, grid, -1, prevCoords, false);
             renderGrid(); renderPatternSquares('pattern', pattern); updateDisplay();
-            timer = setInterval(() => { if (--timeLeft <= 0) gameOver(); updateDisplay(); }, 1000);
         }
 
         // Unified pattern generation
@@ -620,7 +621,7 @@
             });
         }
         function usePowerUp(type) {
-            if (powerUps[type] <= 0) return;
+            if (gameFinished || powerUps[type] <= 0) return;
             powerUps[type]--;
             usedPowerUp = true;
             if (type === 'hints' && validSolutions.length) {
@@ -667,7 +668,7 @@
             const packs = [
                 { title: 'Streaks', desc: 'Consecutive correct matches earn 2× points from the third match and 3× from the sixth. An incorrect selection resets your streak; skipping a pattern does not.' },
                 { title: 'Hints', desc: 'Reveal a square within the current pattern so you can lock in on the right spot faster.' },
-                { title: 'Skips', desc: 'Move on to a brand new pattern with no penalty if the current board feels tricky.' },
+                { title: 'Skips', desc: 'Move on to a brand new pattern without resetting the clock if the current board feels tricky.' },
                 { title: 'Time +', desc: 'Pause the countdown timer long enough to finish the pattern without pressure.' }
             ];
             document.getElementById('tutorialPacks').innerHTML = packs.map(p => 

@@ -159,6 +159,41 @@ test('skipping a pattern or running out the timer does not reset the streak', ()
     assert.equal(game.get('gameOverScreen').style.display, 'block');
 });
 
+test('Skips preserves the remaining time and keeps the same countdown running', () => {
+    const game = createGame();
+    game.run('startGame()');
+    assert.equal(game.text('timer'), '45');
+    game.tick();
+    game.tick();
+    game.run("usePowerUp('timePlus')");
+    assert.equal(game.text('timer'), '53');
+    const timer = game.run('timer');
+    game.run("usePowerUp('skips')");
+    assert.equal(game.text('timer'), '53');
+    assert.equal(game.text('skipsCount'), '4');
+    assert.equal(game.run('timer'), timer);
+    game.tick();
+    assert.equal(game.text('timer'), '52');
+    game.run("timeLeft = 1; usePowerUp('skips')");
+    assert.equal(game.text('timer'), '1');
+    assert.equal(game.run('timer'), timer);
+    game.tick();
+    assert.equal(game.get('gameOverScreen').style.display, 'block');
+    assert.equal(game.text('timer'), '0');
+});
+
+test('only a new run resets the countdown to 45', () => {
+    const game = createGame();
+    game.run('startGame()');
+    game.tick();
+    const timer = game.run('timer');
+    game.run('startGame()');
+    assert.equal(game.text('timer'), '45');
+    assert.notEqual(game.run('timer'), timer);
+    game.tick();
+    assert.equal(game.text('timer'), '44');
+});
+
 test('a new run resets the streak, best streak and multiplier', () => {
     const game = createGame();
     game.run('startGame()');
