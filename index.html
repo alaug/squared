@@ -124,7 +124,8 @@
             <div class="stats-container">
                 <div class="stat-card"><div class="stat-value" id="statGamesPlayed">0</div><div class="stat-label">Games Played</div></div>
                 <div class="stat-card"><div class="stat-value" id="statHighScore">0</div><div class="stat-label">High Score</div></div>
-                <div class="stat-card wide"><div class="stat-value" id="statLongestGame">0s</div><div class="stat-label">Longest Game</div></div>
+                <div class="stat-card"><div class="stat-value" id="statLongestGame">0s</div><div class="stat-label">Longest Game</div></div>
+                <div class="stat-card"><div class="stat-value" id="statHighestStreak">0</div><div class="stat-label">Highest Streak</div></div>
                 <div class="stat-card"><div class="stat-value" id="statGamesWithoutPowerUps">0</div><div class="stat-label">Games Without Power Ups</div></div>
                 <div class="stat-card"><div class="stat-value" id="statDaysSinceLastGame">—</div><div class="stat-label">Days Since Last Game</div></div>
                 <div class="stat-card wide">
@@ -237,7 +238,7 @@
 
         // Stats management
         function getStats() {
-            const defaults = { gamesPlayed: 0, highScore: 0, longestGame: 0, gamesWithoutPowerUps: 0, gamesByBoardSize: { 5: 0, 6: 0, 7: 0 }, lastGameDate: null };
+            const defaults = { gamesPlayed: 0, highScore: 0, highestStreak: 0, longestGame: 0, gamesWithoutPowerUps: 0, gamesByBoardSize: { 5: 0, 6: 0, 7: 0 }, lastGameDate: null };
             try {
                 const saved = JSON.parse(localStorage.getItem('squaredStats') || '{}');
                 return { ...defaults, ...saved, gamesByBoardSize: { ...defaults.gamesByBoardSize, ...saved?.gamesByBoardSize } };
@@ -262,6 +263,7 @@
             const s = getStats();
             document.getElementById('statGamesPlayed').textContent = s.gamesPlayed;
             document.getElementById('statHighScore').textContent = s.highScore;
+            document.getElementById('statHighestStreak').textContent = s.highestStreak;
             document.getElementById('statLongestGame').textContent = s.longestGame + 's';
             document.getElementById('statGamesWithoutPowerUps').textContent = s.gamesWithoutPowerUps;
             document.querySelectorAll('[data-board-size]').forEach(el => {
@@ -591,6 +593,7 @@
             const dur = gameStartTime ? Math.floor((Date.now() - gameStartTime) / 1000) : 0;
             const s = getStats();
             s.gamesPlayed++; s.highScore = Math.max(s.highScore, score); s.longestGame = Math.max(s.longestGame, dur);
+            s.highestStreak = Math.max(s.highestStreak, bestStreak);
             if (!usedPowerUp) s.gamesWithoutPowerUps++;
             s.gamesByBoardSize[gridSize] = (s.gamesByBoardSize[gridSize] ?? 0) + 1;
             s.lastGameDate = Date.now();

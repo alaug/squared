@@ -7,10 +7,11 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
-function createGame() {
+function createGame(savedStats) {
     const elements = new Map();
     let nextId = 0, now = 0;
     const timers = new Map(), timeouts = new Map(), storage = new Map();
+    if (savedStats !== undefined) storage.set('squaredStats', savedStats);
 
     function element() {
         return {
@@ -177,4 +178,43 @@ test('the HUD and game over include the streak values', () => {
     assert.match(html, /Score<\/span>[\s\S]*?id="streak">0<\/span>[\s\S]*?id="multiplier">1×<\/span>/);
     assert.match(html, /Best Streak: <span id="bestStreak">0<\/span>/);
     assert.match(html, /id="reward" aria-live="polite"/);
+});
+
+test('Stats displays the highest streak and preserves it across lower-scoring runs', () => {
+    const game = createGame();
+    game.run('loadStats()');
+    assert.equal(game.text('statHighestStreak'), '0');
+    assert.equal(game.run('getStats().highestStreak'), 0);
+    game.run('startGame()');
+    for (let i = 0; i < 3; i++) game.hit();
+    game.miss();
+    game.run('gameOver(); loadStats()');
+    assert.equal(game.text('statHighestStreak'), '3');
+    assert.equal(game.text('bestStreak'), '3');
+
+    const saved = game.run("localStorage.getItem('squaredStats')");
+    const reloaded = createGame(saved);
+    reloaded.run('loadStats()');
+    assert.equal(reloaded.text('statHighestStreak'), '3');
+    reloaded.run('startGame()');
+    reloaded.hit();
+    reloaded.run('gameOver(); loadStats()');
+    assert.equal(reloaded.text('bestStreak'), '1');
+    assert.equal(reloaded.text('statHighestStreak'), '3');
+    assert.equal(reloaded.run('getStats().highestStreak'), 3);
+    reloaded.run('startGame()');
+    for (let i = 0; i < 4; i++) reloaded.hit();
+    reloaded.run('gameOver(); loadStats()');
+    assert.equal(reloaded.text('statHighestStreak'), '4');
+    assert.match(html, /id="statHighestStreak">0<\/div><div class="stat-label">Highest Streak<\/div>/);
+});
+
+test('Stats defaults the highest streak for existing saves without it', () => {
+    const game = createGame(JSON.stringify({ gamesPlayed: 8, highScore: 50 }));
+    game.run('loadStats()');
+    assert.equal(game.text('statHighestStreak'), '0');
+    assert.equal(game.text('statHighScore'), '50');
+    game.run('startGame(); gameOver()');
+    assert.equal(game.run('getStats().highestStreak'), 0);
+    assert.equal(game.run('getStats().gamesPlayed'), 9);
 });
